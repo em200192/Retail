@@ -1,6 +1,6 @@
 import { t } from './i18n';
 
-/** Thin HTTP client for the Counter API (/v1). Network failures become ApiError status 0. */
+/** Thin HTTP client for the TillMate API (/v1). Network failures become ApiError status 0. */
 export class ApiError extends Error {
   constructor(readonly status: number, readonly code: string, message: string, readonly details?: unknown) {
     super(message);

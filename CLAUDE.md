@@ -202,7 +202,7 @@ apps/pos/             Expo (React Native) till & staff app, also runs on web. Of
 
 ## Frontend conventions
 
-- Product name **Counter**. Tokens: brand `#0B6E69`, ink `#0F172A`, accent `#F2A900`
+- Product name **TillMate**. Tokens: brand `#0B6E69`, ink `#0F172A`, accent `#F2A900`
   (never on data marks or text), success/warning/danger reserved for status.
 - GOV.UK-style focus ring (yellow `#FFDD00` + dark edge); WCAG 2.2 AA; status never colour-only.
 - Always format with `@retail/shared` (`formatGBP`, `formatDateUK`, `VAT_LABELS`) — en-GB, Europe/London.

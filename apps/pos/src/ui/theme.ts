@@ -1,6 +1,6 @@
 import { Platform, type TextStyle, type ViewStyle } from 'react-native';
 
-/** Counter design tokens — shared with the web back-office. */
+/** TillMate design tokens — shared with the web back-office. */
 export const color = {
   primary: '#0B6E69',
   primaryPressed: '#095854',

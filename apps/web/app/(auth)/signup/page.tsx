@@ -47,7 +47,7 @@ export default function SignupPage() {
       branch: { name: f.branch_name, code: f.branch_code.toUpperCase(), address_line1: f.address_line1 || undefined, city: f.city || undefined,
         postcode: f.postcode ? f.postcode.toUpperCase() : undefined },
     }) });
-    const data = await res.json().catch(() => ({ message: t('Counter cannot reach the server right now. Try again in a minute.') }));
+    const data = await res.json().catch(() => ({ message: t('TillMate cannot reach the server right now. Try again in a minute.') }));
     setBusy(false);
     if (res.status === 409) { setStep(1); setErrors({ email: t('An account with this email already exists. Sign in instead, or use a different email.') }); return; }
     if (!res.ok) return setError(data.message ? t(data.message) : t('Could not create your account'));
@@ -102,7 +102,7 @@ export default function SignupPage() {
           </div>
         </form>
       </Card>
-      <p className="mt-6 text-center text-sm text-muted">{t("Already using Counter?")}{" "}<Link href="/login" className="font-semibold text-brand underline-offset-4 hover:underline">{t("Sign in")}</Link></p>
+      <p className="mt-6 text-center text-sm text-muted">{t("Already using TillMate?")}{" "}<Link href="/login" className="font-semibold text-brand underline-offset-4 hover:underline">{t("Sign in")}</Link></p>
     </>
   );
 }

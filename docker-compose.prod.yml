@@ -45,6 +45,8 @@ services:
       target: app
       args:
         NEXT_PUBLIC_API_URL: https://api.${DOMAIN:?set DOMAIN in .env}
+        NEXT_PUBLIC_COMPANY_NAME: ${COMPANY_NAME:-TillMate}
+        NEXT_PUBLIC_SUPPORT_EMAIL: ${SUPPORT_EMAIL:-support@tillmate.co.uk}
     restart: "no"
     depends_on:
       db: { condition: service_healthy }

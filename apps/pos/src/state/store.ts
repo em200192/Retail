@@ -309,7 +309,7 @@ export function shopHeader(): Receipt['shop'] {
   const t = state.catalog.tenant ?? state.hello?.tenant;
   const b = state.catalog.branch ?? state.hello?.branch;
   return {
-    name: t?.trading_name || t?.legal_name || 'Counter',
+    name: t?.trading_name || t?.legal_name || 'TillMate',
     legalName: t?.legal_name ?? '',
     address: [b?.address_line1, b?.address_line2, [b?.city, b?.postcode].filter(Boolean).join(' ')].filter((x): x is string => !!x),
     vatNumber: t?.vat_registered ? t?.vat_number ?? null : null,

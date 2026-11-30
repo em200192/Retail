@@ -11,7 +11,7 @@ import type { Dictionary } from './core';
 // \u2066…\u2069 (LRI…PDI) keep "20%" reading left-to-right after Arabic words, like prices.
 export const ar: Dictionary = {
   // ---------------------------------------------------------------- app & common
-  'app.title': 'Counter – الصندوق',
+  'app.title': 'TillMate – الصندوق',
   'app.starting': 'جارٍ تشغيل الصندوق',
   'common.loading': 'جارٍ التحميل',
   'common.loadingDots': 'جارٍ التحميل…',
@@ -98,7 +98,7 @@ export const ar: Dictionary = {
   'status.issuesShort.few': '{count} مشكلات',
   'status.issuesShort.other': '{count} مشكلة',
   'status.a11y': 'الاتصال: {label}. افتح حالة المزامنة',
-  'topbar.home': 'Counter – الذهاب إلى الصندوق',
+  'topbar.home': 'TillMate – الذهاب إلى الصندوق',
   'topbar.loggedInAs': 'المستخدم الحالي: {name}',
   'topbar.menu': 'القائمة',
   'topbar.lock': 'قفل',

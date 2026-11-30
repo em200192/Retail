@@ -71,7 +71,7 @@ function Brand() {
   return (
     <div className="flex items-center gap-2.5 px-5 h-16">
       <div className="grid size-8 place-items-center rounded-lg bg-accent text-ink font-bold" aria-hidden>C</div>
-      <span className="text-lg font-semibold tracking-tight text-white">{t("Counter")}</span>
+      <span className="text-lg font-semibold tracking-tight text-white">{t("TillMate")}</span>
     </div>
   );
 }

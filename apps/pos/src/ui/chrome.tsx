@@ -41,7 +41,7 @@ export function Logo({ size = 30, mark }: { size?: number; mark?: boolean }) {
         <View style={{ width: size * 0.5, height: size * 0.14, borderRadius: 3, backgroundColor: color.accent, marginBottom: size * 0.08 }} />
         <View style={{ width: size * 0.5, height: size * 0.14, borderRadius: 3, backgroundColor: '#fff' }} />
       </View>
-      {mark ? null : <Text style={{ fontSize: size * 0.68, fontWeight: '800', color: color.ink, letterSpacing: -0.4, fontFamily: font.family }}>Counter</Text>}
+      {mark ? null : <Text style={{ fontSize: size * 0.68, fontWeight: '800', color: color.ink, letterSpacing: -0.4, fontFamily: font.family }}>TillMate</Text>}
     </Row>
   );
 }

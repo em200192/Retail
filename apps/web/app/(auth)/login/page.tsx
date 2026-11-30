@@ -22,7 +22,7 @@ function LoginForm() {
     setBusy(true); setError(null);
     const res = await fetch('/api/session', { method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ action: 'login', email: email.trim(), password, tenant_id: tenantId || undefined }) });
-    const data = await res.json().catch(() => ({ message: t('Counter cannot reach the server right now. Try again in a minute.') }));
+    const data = await res.json().catch(() => ({ message: t('TillMate cannot reach the server right now. Try again in a minute.') }));
     setBusy(false);
     if (!res.ok) return setError(data.message ? t(data.message) : t('Could not sign you in'));
     if (data.requires_tenant_selection) { setTenants(data.tenants); setTenantId(data.tenants[0].tenant_id); return; }
@@ -52,7 +52,7 @@ function LoginForm() {
           <Button type="submit" size="lg" className="w-full" loading={busy}>{tenants ? t('Continue') : t('Sign in')}</Button>
         </form>
       </Card>
-      <p className="mt-6 text-center text-sm text-muted">{t("New to Counter?")}{" "}<Link href="/signup" className="font-semibold text-brand underline-offset-4 hover:underline">{t("Set up your shop")}</Link></p>
+      <p className="mt-6 text-center text-sm text-muted">{t("New to TillMate?")}{" "}<Link href="/signup" className="font-semibold text-brand underline-offset-4 hover:underline">{t("Set up your shop")}</Link></p>
     </>
   );
 }

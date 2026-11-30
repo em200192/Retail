@@ -7,7 +7,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'sw
 const arabic = IBM_Plex_Sans_Arabic({ subsets: ['arabic'], weight: ['400', '500', '600', '700'], variable: '--font-arabic', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: { default: 'Counter', template: '%s · Counter' },
+  title: { default: 'TillMate', template: '%s · TillMate' },
   description: 'Back office for independent UK convenience stores',
 };
 export const viewport: Viewport = { themeColor: '#0B6E69', width: 'device-width', initialScale: 1 };

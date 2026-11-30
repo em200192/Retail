@@ -23,7 +23,7 @@ export interface OutboxEvent {
   attempts: number;
 }
 
-export const OCR_NOT_SET_UP = 'Automatic invoice reading is not switched on for this shop yet. Contact Counter support.';
+export const OCR_NOT_SET_UP = 'Automatic invoice reading is not switched on for this shop yet. Contact TillMate support.';
 
 export const MAX_ATTEMPTS = 8;
 /** 30s, 60s, 2m, 4m ... capped at 1h. */

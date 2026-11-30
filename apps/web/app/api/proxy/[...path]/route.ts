@@ -23,7 +23,7 @@ async function forward(req: NextRequest, { params }: { params: Promise<{ path: s
       cache: 'no-store',
     });
   } catch {
-    return NextResponse.json({ error: 'unavailable', message: 'Counter cannot reach the server right now. Try again in a minute.' }, { status: 503 });
+    return NextResponse.json({ error: 'unavailable', message: 'TillMate cannot reach the server right now. Try again in a minute.' }, { status: 503 });
   }
   const out = new NextResponse(res.status === 204 ? null : await res.text(), { status: res.status });
   out.headers.set('content-type', res.headers.get('content-type') ?? 'application/json');

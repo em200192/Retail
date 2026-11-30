@@ -1,8 +1,11 @@
 import { type NextRequest, NextResponse } from 'next/server';
 
 const PUBLIC = ['/login', '/signup'];
+/** Pages anyone can open, signed in or not (linked from the App Store listing). */
+const OPEN = ['/privacy', '/support'];
 
 export function middleware(req: NextRequest) {
+  if (OPEN.some((p) => req.nextUrl.pathname.startsWith(p))) return NextResponse.next();
   const signedIn = req.cookies.has('counter_session');
   const isPublic = PUBLIC.some((p) => req.nextUrl.pathname.startsWith(p));
   if (!signedIn && !isPublic) {

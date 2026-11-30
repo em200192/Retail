@@ -6,7 +6,7 @@
  */
 export const en = {
   // ---------------------------------------------------------------- app & common
-  'app.title': 'Counter till',
+  'app.title': 'TillMate till',
   'app.starting': 'Starting the till',
   'common.loading': 'Loading',
   'common.loadingDots': 'Loading…',
@@ -92,7 +92,7 @@ export const en = {
   'status.issuesShort.one': '{count} issue',
   'status.issuesShort.other': '{count} issues',
   'status.a11y': 'Connection: {label}. Open sync status',
-  'topbar.home': 'Counter – go to the till',
+  'topbar.home': 'TillMate – go to the till',
   'topbar.loggedInAs': 'Logged in as {name}',
   'topbar.menu': 'Menu',
   'topbar.lock': 'Lock',

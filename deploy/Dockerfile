@@ -6,7 +6,10 @@ COPY . .
 RUN npm ci
 # The pairing code and browser need the public API address at build time.
 ARG NEXT_PUBLIC_API_URL
-ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL NEXT_TELEMETRY_DISABLED=1
+ARG NEXT_PUBLIC_COMPANY_NAME=TillMate
+ARG NEXT_PUBLIC_SUPPORT_EMAIL=support@tillmate.co.uk
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL NEXT_PUBLIC_COMPANY_NAME=$NEXT_PUBLIC_COMPANY_NAME \
+    NEXT_PUBLIC_SUPPORT_EMAIL=$NEXT_PUBLIC_SUPPORT_EMAIL NEXT_TELEMETRY_DISABLED=1
 RUN cd apps/web && npx next build
 RUN cd apps/pos && npx expo export -p web --output-dir dist
 ENV NODE_ENV=production

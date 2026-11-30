@@ -16,7 +16,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         <div className="absolute inset-0 bg-[radial-gradient(80%_60%_at_10%_0%,#13948C_0%,transparent_60%),radial-gradient(60%_50%_at_100%_100%,#F2A90033_0%,transparent_60%)]" aria-hidden />
         <div className="relative flex items-center gap-2.5">
           <div className="grid size-9 place-items-center rounded-lg bg-accent text-ink font-bold" aria-hidden>C</div>
-          <span className="text-xl font-semibold tracking-tight">{t("Counter")}</span>
+          <span className="text-xl font-semibold tracking-tight">{t("TillMate")}</span>
         </div>
         <div className="relative max-w-md">
           <h1 className="text-4xl font-semibold leading-tight tracking-tight">{t("The till and back office built for UK corner shops.")}</h1>

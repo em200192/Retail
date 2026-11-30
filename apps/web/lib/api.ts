@@ -22,7 +22,7 @@ export async function api<T = any>(path: string, opts: { method?: string; body?:
   let data: any;
   try { data = text ? JSON.parse(text) : undefined; } catch {
     // Not JSON (e.g. an HTML error page from a proxy): never crash the screen on it.
-    throw new ApiError(res.ok ? 502 : res.status, t('Counter cannot reach the server right now. Try again in a minute.'));
+    throw new ApiError(res.ok ? 502 : res.status, t('TillMate cannot reach the server right now. Try again in a minute.'));
   }
   if (!res.ok) throw new ApiError(res.status, t(friendly(data)), data?.details);
   return data as T;

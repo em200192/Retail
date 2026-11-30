@@ -1,0 +1,53 @@
+# Builds the TillMate till app in the cloud (Expo EAS) and sends it to App Store Connect / TestFlight.
+# Run it from GitHub: Actions → "Build app for App Store" → Run workflow.
+# Secrets needed (Settings → Secrets and variables → Actions):
+#   EXPO_TOKEN            expo.dev → Account settings → Access tokens
+#   ASC_API_KEY_P8        App Store Connect → Users and Access → Integrations → Keys (the .p8 file contents)
+#   ASC_KEY_ID, ASC_ISSUER_ID, APPLE_TEAM_ID
+name: Build app for App Store
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Platform
+        type: choice
+        options: [ios, android, all]
+        default: ios
+      submit:
+        description: Send to App Store Connect / Play Console when built
+        type: boolean
+        default: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/pos
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        working-directory: .
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: Apple API key
+        if: inputs.platform != 'android'
+        run: printf '%s' "$P8" > "$RUNNER_TEMP/asc.p8"
+        env:
+          P8: ${{ secrets.ASC_API_KEY_P8 }}
+      - name: Link the Expo project
+        run: eas init --non-interactive --force
+      - name: Build${{ inputs.submit && ' and submit' || '' }}
+        run: eas build --platform ${{ inputs.platform }} --profile production --non-interactive ${{ inputs.submit && '--auto-submit' || '' }}
+        env:
+          EXPO_ASC_API_KEY_PATH: ${{ runner.temp }}/asc.p8
+          EXPO_ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          EXPO_ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          EXPO_APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          EXPO_APPLE_TEAM_TYPE: COMPANY_OR_ORGANIZATION

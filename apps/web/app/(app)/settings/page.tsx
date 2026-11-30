@@ -59,7 +59,7 @@ export default function SettingsPage() {
           action={<Button size="sm" icon={<Plus className="size-4" />} onClick={() => setAddDevice(true)}>{t("Register a till")}</Button>} />
         {devices.isLoading ? <LoadingRows rows={2} /> : !devices.data?.length ? (
           <EmptyState icon={<MonitorSmartphone className="size-6" />} title={t("No tills yet")} action={<Button onClick={() => setAddDevice(true)}>{t("Register your first till")}</Button>}>
-            {t("Install the Counter till app on an iPad or Android tablet, then pair it here.")}</EmptyState>
+            {t("Install the TillMate till app on an iPad or Android tablet, then pair it here.")}</EmptyState>
         ) : (
           <Table>
             <thead><tr><Th>{t("Device")}</Th><Th>{t("Shop")}</Th><Th align="center">{t("Till no.")}</Th><Th>{t("Last synced")}</Th><Th>{t("Status")}</Th><Th><span className="sr-only">{t("Actions")}</span></Th></tr></thead>
@@ -159,7 +159,7 @@ function PairingModal({ code, name, onClose }: { code: string; name: string; onC
   const [qr, setQr] = useState<string | null>(null);
   useEffect(() => { QRCode.toDataURL(code, { margin: 1, width: 240, color: { dark: '#0F172A', light: '#FFFFFF' } }).then(setQr); }, [code]);
   return (
-    <Modal open onClose={onClose} title={t('Pair {name}', { name })} description={t("Open the Counter till app and scan this code, or paste the pairing code. It is shown only once.")}
+    <Modal open onClose={onClose} title={t('Pair {name}', { name })} description={t("Open the TillMate till app and scan this code, or paste the pairing code. It is shown only once.")}
       footer={<Button onClick={onClose}>{t("Done")}</Button>}>
       <div className="flex flex-col items-center gap-4">
         {qr ? <img src={qr} alt={t("Pairing QR code for the till app")} className="size-60 rounded-lg border border-line" /> : <div className="skeleton size-60" />}

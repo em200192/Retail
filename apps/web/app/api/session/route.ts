@@ -11,7 +11,7 @@ export async function POST(req: Request) {
       method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), cache: 'no-store',
     });
   } catch {
-    return NextResponse.json({ error: 'unavailable', message: 'Counter cannot reach the server right now. Try again in a minute.' }, { status: 503 });
+    return NextResponse.json({ error: 'unavailable', message: 'TillMate cannot reach the server right now. Try again in a minute.' }, { status: 503 });
   }
   const data = await res.json().catch(() => ({ message: 'The server could not be reached' }));
   if (!res.ok) return NextResponse.json(data, { status: res.status });

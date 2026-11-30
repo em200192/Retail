@@ -1,16 +1,38 @@
 {
   "expo": {
-    "name": "Counter",
-    "slug": "counter-pos",
-    "scheme": "counter",
-    "version": "0.1.0",
+    "name": "TillMate",
+    "slug": "tillmate",
+    "scheme": "tillmate",
+    "version": "1.0.0",
     "orientation": "default",
     "userInterfaceStyle": "light",
     "platforms": ["ios", "android", "web"],
     "backgroundColor": "#F7F8FA",
-    "ios": { "supportsTablet": true, "requireFullScreen": false, "bundleIdentifier": "com.counter.pos" },
-    "android": { "package": "com.counter.pos" },
-    "web": { "bundler": "metro", "output": "single", "name": "Counter till", "themeColor": "#0B6E69" },
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F7F8FA"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "requireFullScreen": false,
+      "bundleIdentifier": "uk.co.tillmate.pos",
+      "buildNumber": "1",
+      "config": { "usesNonExemptEncryption": false },
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleDevelopmentRegion": "en-GB",
+        "CFBundleLocalizations": ["en", "ar"]
+      }
+    },
+    "android": {
+      "package": "uk.co.tillmate.pos",
+      "versionCode": 1,
+      "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png", "backgroundColor": "#0B6E69" },
+      "permissions": []
+    },
+    "web": { "bundler": "metro", "output": "single", "name": "TillMate till", "themeColor": "#0B6E69", "favicon": "./assets/favicon.png" },
     "plugins": ["expo-router", "expo-secure-store", "expo-sqlite"]
   }
 }

@@ -73,7 +73,7 @@ export default function InvoicePage() {
           {open && <Button icon={<PackageCheck className="size-4" />} disabled={unresolved > 0} loading={busy} onClick={post}>{t("Book into stock")}</Button>}
         </>} />
       {d.ocr_error && <div role="alert" className="mb-6 rounded-xl border border-danger/30 bg-danger-tint p-4 text-sm text-danger">{t(d.ocr_error)}</div>}
-      {stuck && <div role="alert" className="mb-6 rounded-xl border border-warning/30 bg-warning-tint p-4 text-sm text-warning">{t("Counter hasn’t been able to start reading this invoice. Automatic reading may be switched off or busy. Try uploading it again later, or reject it and book the stock in with “Goods in” on the Stock page.")}</div>}
+      {stuck && <div role="alert" className="mb-6 rounded-xl border border-warning/30 bg-warning-tint p-4 text-sm text-warning">{t("TillMate hasn’t been able to start reading this invoice. Automatic reading may be switched off or busy. Try uploading it again later, or reject it and book the stock in with “Goods in” on the Stock page.")}</div>}
       {!stuck && ['uploaded', 'processing'].includes(d.status) && <Card className="mb-6 p-5 text-sm text-muted">{t("We’re reading this invoice. This usually takes under a minute — the page updates by itself.")}{d.ocr_progress && <span className="mt-1 block font-medium text-ink" role="status">{t(d.ocr_progress.text, d.ocr_progress.vars)}</span>}</Card>}
 
       {open && (
@@ -87,7 +87,7 @@ export default function InvoicePage() {
 
       {(lines.length > 0 || open) && <div className="grid grid-cols-1 gap-6 xl:grid-cols-4">
         <Card className="xl:col-span-3">
-          <CardHeader title={t("Lines")} description={t("Tick off best guesses or pick the right product. Each fix teaches Counter for next time.")} />
+          <CardHeader title={t("Lines")} description={t("Tick off best guesses or pick the right product. Each fix teaches TillMate for next time.")} />
           <Table>
             <thead><tr><Th>{t("On the invoice")}</Th><Th>{t("Matched to")}</Th><Th align="right">{t("Qty")}</Th><Th align="right">{t("Pack")}</Th><Th align="right">{t("Cost")}</Th><Th align="right">{t("Line")}</Th><Th align="right">{t("RRP")}</Th><Th><span className="sr-only">{t("Actions")}</span></Th></tr></thead>
             <tbody>{lines.map((l) => {
